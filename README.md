@@ -2,6 +2,8 @@
 
 Publica uma versão nova da sua aplicação na [RTCloud](https://rtcloud.com.br) a cada push.
 
+Também está no [GitHub Marketplace](https://github.com/marketplace/actions/rtcloud-deploy) e na [documentação da RTCloud](https://docs.rtcloud.com.br/github-action).
+
 A Action:
 
 1. confere a chave e a aplicação antes de qualquer envio;
