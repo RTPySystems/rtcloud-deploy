@@ -29,10 +29,16 @@ function duracao(ms) {
   return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`;
 }
 
-/** Endereço do painel a partir da URL da API (…/api/v1 → …). */
+/**
+ * Endereço do painel a partir da URL da API:
+ * https://api.rtcloud.com.br/v1 → https://rtcloud.com.br; …/api/v1 → … (servidor de teste).
+ */
 function enderecoDoPainel(api, appId) {
   try {
     const u = new URL(api);
+    if (/^api\./i.test(u.hostname) && /^\/v1\/?$/.test(u.pathname)) {
+      return `${u.protocol}//${u.host.slice(4)}/dashboard/apps/${encodeURIComponent(appId)}`;
+    }
     const base = u.pathname.replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
     return `${u.origin}${base}/dashboard/apps/${encodeURIComponent(appId)}`;
   } catch {

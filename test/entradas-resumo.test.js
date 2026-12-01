@@ -51,6 +51,9 @@ test('entradas: erros que dá para pegar sem rede', () => {
     assert.throws(() => lerEntradas(amb({ 'api-key': 'rtc_abcdefgh12345', 'app-id': 'a', 'api-url': 'https://x.com/api/v1?k=1' })), /parâmetros/);
     /* http só na própria máquina */
     assert.equal(lerEntradas(amb({ 'api-key': 'rtc_abcdefgh12345', 'app-id': 'a', 'api-url': 'http://127.0.0.1:9/api/v1/' })).api, 'http://127.0.0.1:9/api/v1');
+    /* v1.1.0: o endereço antigo escrito no workflow vira o oficial */
+    assert.equal(API_PADRAO, 'https://api.rtcloud.com.br/v1');
+    assert.equal(lerEntradas(amb({ 'api-key': 'rtc_abcdefgh12345', 'app-id': 'a', 'api-url': 'https://rtcloud.com.br/api/v1' })).api, API_PADRAO);
   } finally {
     apagar(raiz);
   }
@@ -77,6 +80,7 @@ test('resumo: texto de fora não quebra a tabela nem vira HTML', () => {
 });
 
 test('painel: endereço sai da URL da API', () => {
+  assert.equal(enderecoDoPainel('https://api.rtcloud.com.br/v1', 'app 1'), 'https://rtcloud.com.br/dashboard/apps/app%201');
   assert.equal(enderecoDoPainel('https://rtcloud.com.br/api/v1', 'app 1'), 'https://rtcloud.com.br/dashboard/apps/app%201');
   assert.equal(enderecoDoPainel('http://127.0.0.1:3000/api/v1', 'x'), 'http://127.0.0.1:3000/dashboard/apps/x');
 });

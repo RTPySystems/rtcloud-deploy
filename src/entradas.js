@@ -10,7 +10,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { ErroDaAction, lerEntrada } = require('./github');
 
-const API_PADRAO = 'https://rtcloud.com.br/api/v1';
+/* v1.1.0 (01/12/2026): a API mora em api.rtcloud.com.br — o endereço antigo saiu de circulação */
+const API_PADRAO = 'https://api.rtcloud.com.br/v1';
+/** O endereço antigo (rtcloud.com.br/api/v1) vira o oficial, mesmo se vier escrito no workflow. */
+const ENDERECO_ANTIGO = /^https?:\/\/(www\.)?rtcloud\.com\.br\/api\/v1\/*$/i;
 const MODOS_DE_REINICIO = { auto: 'auto', true: 'true', false: 'false', sim: 'true', nao: 'false', 'não': 'false' };
 
 function lerChave(ambiente) {
@@ -80,7 +83,8 @@ function lerReinicio(ambiente) {
 }
 
 function lerApi(ambiente) {
-  const bruto = lerEntrada('api-url', ambiente) || API_PADRAO;
+  const informado = lerEntrada('api-url', ambiente);
+  const bruto = !informado || ENDERECO_ANTIGO.test(informado) ? API_PADRAO : informado;
   let url;
   try {
     url = new URL(bruto);

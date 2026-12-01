@@ -76,7 +76,7 @@ Pronto: o próximo push na `main` vira versão nova no ar. Há outros modelos em
 | `app-id` | sim | — | Id da aplicação no painel, ou o nome exato dela. |
 | `path` | não | `.` | Pasta do projeto, relativa à raiz do repositório. Em monorepo, aponte para a pasta da aplicação. |
 | `restart` | não | `auto` | Reinício extra depois do commit: `auto`, `true` ou `false` (veja [Reinício](#reinício)). |
-| `api-url` | não | `https://rtcloud.com.br/api/v1` | Endereço da API. Deixe como está; a entrada existe para testes. Precisa ser `https`. |
+| `api-url` | não | `https://api.rtcloud.com.br/v1` | Endereço da API. Deixe como está; a entrada existe para testes. Precisa ser `https`. |
 
 ## Saídas
 
@@ -229,7 +229,8 @@ A Action é a escolha certa quando você quer rodar testes ou build antes de pub
 - A chave vai só no cabeçalho `Authorization`, por HTTPS, e é escondida (`***`) em todo o log do job.
 - A Action só precisa de `permissions: contents: read`.
 - Links simbólicos não entram no pacote, e nomes de arquivo nunca viram comandos do runner.
-- Para travar a versão exata, use o SHA do commit em vez da tag: `uses: RTPySystems/rtcloud-deploy@<sha-de-40-caracteres>  # v1.0.0`.
+- Para travar a versão exata, use o SHA do commit em vez da tag: `uses: RTPySystems/rtcloud-deploy@<sha-de-40-caracteres>  # v1.1.0`.
+- **Travou na `v1.0.0` (pelo SHA ou pela tag exata)?** Troque para `@v1` ou `@v1.1.0`. A `v1.0.0` chama o endereço antigo da API, que saiu de circulação em 01/12/2026. Quem usa `@v1` recebe a correção sozinho.
 - Se a chave vazar, revogue no painel. A próxima chamada com ela já recebe 401.
 
 ## Limites

@@ -26,7 +26,7 @@ inputs:
   api-url:
     description: Endereço da API v1. Deixe em branco — existe para testes.
     required: false
-    default: https://rtcloud.com.br/api/v1
+    default: https://api.rtcloud.com.br/v1
 
 outputs:
   app-id:

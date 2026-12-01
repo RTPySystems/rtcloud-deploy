@@ -1926,7 +1926,10 @@ const fs = __nccwpck_require__(24);
 const path = __nccwpck_require__(760);
 const { ErroDaAction, lerEntrada } = __nccwpck_require__(474);
 
-const API_PADRAO = 'https://rtcloud.com.br/api/v1';
+/* v1.1.0 (01/12/2026): a API mora em api.rtcloud.com.br — o endereço antigo saiu de circulação */
+const API_PADRAO = 'https://api.rtcloud.com.br/v1';
+/** O endereço antigo (rtcloud.com.br/api/v1) vira o oficial, mesmo se vier escrito no workflow. */
+const ENDERECO_ANTIGO = /^https?:\/\/(www\.)?rtcloud\.com\.br\/api\/v1\/*$/i;
 const MODOS_DE_REINICIO = { auto: 'auto', true: 'true', false: 'false', sim: 'true', nao: 'false', 'não': 'false' };
 
 function lerChave(ambiente) {
@@ -1996,7 +1999,8 @@ function lerReinicio(ambiente) {
 }
 
 function lerApi(ambiente) {
-  const bruto = lerEntrada('api-url', ambiente) || API_PADRAO;
+  const informado = lerEntrada('api-url', ambiente);
+  const bruto = !informado || ENDERECO_ANTIGO.test(informado) ? API_PADRAO : informado;
   let url;
   try {
     url = new URL(bruto);
@@ -2677,10 +2681,16 @@ function duracao(ms) {
   return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s`;
 }
 
-/** Endereço do painel a partir da URL da API (…/api/v1 → …). */
+/**
+ * Endereço do painel a partir da URL da API:
+ * https://api.rtcloud.com.br/v1 → https://rtcloud.com.br; …/api/v1 → … (servidor de teste).
+ */
 function enderecoDoPainel(api, appId) {
   try {
     const u = new URL(api);
+    if (/^api\./i.test(u.hostname) && /^\/v1\/?$/.test(u.pathname)) {
+      return `${u.protocol}//${u.host.slice(4)}/dashboard/apps/${encodeURIComponent(appId)}`;
+    }
     const base = u.pathname.replace(/\/api\/v1\/?$/, '').replace(/\/+$/, '');
     return `${u.origin}${base}/dashboard/apps/${encodeURIComponent(appId)}`;
   } catch {
@@ -5627,7 +5637,7 @@ function unzipSync(data, opts) {
 /***/ ((module) => {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"name":"rtcloud-deploy-action","version":"1.0.0","private":true,"description":"GitHub Action oficial da RTCloud: empacota o projeto e publica uma versão nova pela API pública v1.","license":"MIT","main":"dist/index.js","engines":{"node":">=20"},"scripts":{"build":"ncc build src/index.js -o dist --license licenses.txt --no-source-map-register","test":"node --test --test-concurrency=1 \\"test/*.test.js\\"","all":"npm run build && npm test"},"dependencies":{"fflate":"0.8.3","ignore":"7.0.14"},"devDependencies":{"@vercel/ncc":"0.45.0"}}');
+module.exports = /*#__PURE__*/JSON.parse('{"name":"rtcloud-deploy-action","version":"1.1.0","private":true,"description":"GitHub Action oficial da RTCloud: empacota o projeto e publica uma versão nova pela API pública v1.","license":"MIT","main":"dist/index.js","engines":{"node":">=20"},"scripts":{"build":"ncc build src/index.js -o dist --license licenses.txt --no-source-map-register","test":"node --test --test-concurrency=1 \\"test/*.test.js\\"","all":"npm run build && npm test"},"dependencies":{"fflate":"0.8.3","ignore":"7.0.14"},"devDependencies":{"@vercel/ncc":"0.45.0"}}');
 
 /***/ })
 
