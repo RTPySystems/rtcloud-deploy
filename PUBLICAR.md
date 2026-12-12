@@ -12,7 +12,7 @@ O cliente usa:
 uses: RTPySystems/rtcloud-deploy@v1
 ```
 
-As tags `v1.0.0` (fixa) e `v1` (móvel) já existem. Este guia serve para as próximas versões.
+As tags `v1.0.0` e `v1.1.0` (fixas) e `v1` (móvel) já existem. Este guia serve para as próximas versões.
 
 Se um dia a Action for para a organização `rtcloud-br`, use **Settings → Transfer ownership**. O GitHub redireciona `RTPySystems/rtcloud-deploy` para o endereço novo, então os workflows dos clientes continuam funcionando. Mesmo assim, atualize o README.
 
@@ -57,7 +57,7 @@ Considere uma regra de tag em **Settings → Rules → Rulesets** que impeça ap
 | Pacote | Versão fixada | Para quê | Publicada em |
 | --- | --- | --- | --- |
 | `fflate` | 0.8.3 | escrever o .zip | 16/05/2026 |
-| `ignore` | 7.0.14 | regras do `.gitignore` / `.rtcloudignore` | 23/10/2026 |
+| `ignore` | 7.0.17 | regras do `.gitignore` / `.rtcloudignore` | 25/11/2026 |
 | `@vercel/ncc` | 0.45.0 (só no build) | juntar tudo em `dist/index.js` | 13/08/2026 |
 
-Nenhuma tem script de instalação, e o `.npmrc` desliga scripts (`ignore-scripts=true`). A `ignore@7.0.16` saiu em 17/11/2026 e ficou de fora de propósito: a regra é usar versões com pelo menos duas semanas. Para atualizar, troque a versão no `package.json`, rode `npm install`, `npm run all` e confira o `npm audit`.
+Nenhuma tem script de instalação, e o `.npmrc` desliga scripts (`ignore-scripts=true`). A `fflate@0.8.4` saiu em 07/12/2026 e ficou de fora de propósito: a regra é usar versões com pelo menos duas semanas. Para atualizar, troque a versão no `package.json`, rode `npm install`, `npm run all` e confira o `npm audit`.
